@@ -372,13 +372,19 @@
     /* Perbaikan kenyamanan HP (5 poin) */
     @media (max-width: 600px) {
       .stage-box { padding: 14px 12px; }
-      #mazeBoard.maze { width: fit-content; gap: 3px; }
-      #mazeBoard .cell {
-        width: clamp(20px, calc((100vw - 88px) / var(--maze-cols, 11)), 36px);
-        height: clamp(20px, calc((100vw - 88px) / var(--maze-cols, 11)), 36px);
-        font-size: 10px;
-        border-radius: 5px;
-      }
+      #mazeBoard.maze {
+  width: 100%;
+  max-width: 340px;
+  gap: 3px;
+  grid-template-columns: repeat(var(--maze-cols, 11), minmax(0, 1fr)) !important;
+}
+#mazeBoard .cell {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  font-size: clamp(9px, 2.8vw, 12px);
+  border-radius: 5px;
+}
       .memory-grid { gap: 7px; }
       .dpad { grid-template-columns: repeat(3, 50px); gap: 7px; margin: 14px auto 28px; }
       .stage-tools { margin-top: 20px; padding-top: 16px; gap: 12px; }
@@ -1165,6 +1171,5 @@
     }
     refreshUnlocks(); renderCurrentLevel();
   </script>
-</body>
+</body>#
 </html>
-```[cite: 3]
