@@ -3,22 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gerbang Akses</title>
+  <title>Gerbang Persamaan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #180c12;
-      --card: #27131c;
-      --ink: #fff3ea;
-      --muted: #d8bcc6;
-      --gold: #d4a373;
-      --rose: #d97a96;
+      --bg: #0f161b;
+      --grid: rgba(168, 213, 226, 0.06);
+      --card: rgba(20, 30, 37, 0.92);
+      --ink: #f2f7f9;
+      --muted: #9eb4be;
+      --accent: #e5b887;
+      --accent-soft: rgba(229, 184, 135, 0.14);
+      --line: rgba(168, 213, 226, 0.24);
       --err: #ff8a80;
-      --ok: #a5d6a7;
+      --ok: #9ee6a2;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -28,83 +32,149 @@
       padding: 20px;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       color: var(--ink);
-      background:
-        radial-gradient(circle at 50% 18%, rgba(212, 163, 115, 0.2), transparent 48%),
-        radial-gradient(circle at 82% 82%, rgba(217, 122, 150, 0.14), transparent 45%),
-        var(--bg);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+        radial-gradient(circle at 20% 15%, rgba(229, 184, 135, 0.12), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(122, 184, 204, 0.12), transparent 48%);
+      background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%;
+      overflow-x: hidden;
     }
+
+    .math-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      color: rgba(168, 213, 226, 0.08);
+      user-select: none;
+    }
+    .math-bg span {
+      position: absolute;
+      font-size: clamp(24px, 4vw, 44px);
+    }
+
     .box {
+      position: relative;
+      z-index: 2;
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       background: var(--card);
-      border: 1.5px solid rgba(212, 163, 115, 0.55);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid var(--line);
       border-radius: 24px;
       padding: 30px 22px;
       text-align: center;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.55);
     }
+
     .badge {
       display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--gold);
-      border: 1px solid rgba(212, 163, 115, 0.45);
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(229, 184, 135, 0.45);
       border-radius: 999px;
       padding: 5px 12px;
     }
+
     h1 {
       font-family: 'Fraunces', serif;
       font-size: clamp(24px, 6vw, 32px);
       margin: 14px 0 8px;
       line-height: 1.2;
     }
+
     p {
       margin: 0;
       font-size: 14px;
       line-height: 1.65;
       color: var(--muted);
     }
-    .riddle {
-      margin: 18px 0;
-      padding: 14px;
+
+    .equation-frame {
+      margin: 18px 0 12px;
+      padding: 12px;
       border-radius: 16px;
-      border: 1.5px dashed rgba(212, 163, 115, 0.65);
-      background: rgba(16, 7, 11, 0.55);
-      font-family: 'Fraunces', serif;
-      font-size: 20px;
-      font-weight: 600;
-      color: #ffe8d6;
+      border: 1.5px dashed rgba(229, 184, 135, 0.55);
+      background: rgba(9, 14, 18, 0.72);
     }
+
+    .equation-frame img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+      background: #0c1216;
+    }
+
+    .hint-box {
+      margin: 0 0 18px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(168, 213, 226, 0.06);
+      border: 1px solid rgba(168, 213, 226, 0.18);
+      font-size: 12.5px;
+      color: #d6e6ed;
+      line-height: 1.55;
+    }
+
+    .hint-box strong {
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+
     input {
       width: 100%;
       padding: 12px 14px;
       border-radius: 14px;
-      border: 1.5px solid rgba(212, 163, 115, 0.5);
-      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid var(--line);
+      background: rgba(255, 255, 255, 0.06);
       color: #fff;
-      font-family: inherit;
-      font-size: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
       font-weight: 700;
       text-align: center;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.16em;
       outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    input:focus { border-color: var(--gold); }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(229, 184, 135, 0.18);
+    }
+
     button {
       width: 100%;
       margin-top: 12px;
       padding: 12px 18px;
       border: none;
       border-radius: 14px;
-      background: var(--gold);
-      color: #211017;
+      background: var(--accent);
+      color: #142026;
       font-family: inherit;
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
+    button:hover { opacity: 0.94; }
+    button:active { transform: scale(0.985); }
+
     .msg {
       margin-top: 12px;
       min-height: 20px;
@@ -113,6 +183,7 @@
       color: var(--err);
     }
     .msg.ok { color: var(--ok); }
+
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-6px); }
@@ -122,20 +193,36 @@
   </style>
 </head>
 <body>
+  <div class="math-bg" aria-hidden="true">
+    <span style="top:8%;left:7%;">∑</span>
+    <span style="top:16%;right:10%;">∫ f(x)dx</span>
+    <span style="bottom:18%;left:9%;">π ≈ 3.14</span>
+    <span style="bottom:10%;right:8%;">Δ = b² − 4ac</span>
+  </div>
+
   <main class="box">
-    <span class="badge">Verifikasi Sebelum Masuk</span>
-    <h1>Satu Hitungan Dulu</h1>
-    <p>Masukkan hasil akhirnya (angka saja, tanpa titik atau spasi) untuk membuka tautan.</p>
-    <div class="riddle">(15.506.013 × 2) + 1 = ?</div>
+    <span class="badge">f(x) • Gerbang Verifikasi</span>
+    <h1>Selesaikan Persamaan</h1>
+    <p>Masukkan hasil akhir (angka saja, tanpa titik atau spasi) untuk membuka tautan.</p>
+
+    <div class="equation-frame">
+      <!-- Ganti path di bawah jika nama file gambar soalnya berbeda -->
+      <img src="photos/soal-gate.png" alt="Soal persamaan matematika" />
+    </div>
+
+    <div class="hint-box">
+      <strong>Petunjuk:</strong> Salah satu rangkaian angka istimewa di tahun ini.
+    </div>
+
     <input
       id="ans"
       type="text"
       inputmode="numeric"
       autocomplete="off"
-      placeholder="31012027"
+      placeholder="Masukkan jawaban..."
       onkeydown="if(event.key==='Enter')verifyGate()"
     />
-    <button type="button" onclick="verifyGate()">Buka Tautan</button>
+    <button type="button" onclick="verifyGate()">Verifikasi &amp; Masuk</button>
     <div class="msg" id="msg"></div>
   </main>
 
@@ -145,9 +232,10 @@
       const input = document.getElementById("ans");
       const msg = document.getElementById("msg");
       const cleaned = (input.value || "").replace(/[^0-9]/g, "");
+
       if (cleaned === TARGET) {
         msg.className = "msg ok";
-        msg.textContent = "Tepat. Mengalihkan...";
+        msg.textContent = "Tepat. Membuka tautan...";
         sessionStorage.setItem("qr_gate_passed", "1");
         setTimeout(() => {
           window.location.replace("./index.html");
